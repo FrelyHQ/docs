@@ -26,7 +26,14 @@ Scopes the app can ask for:
 ## Which domains can an app use?
 <!-- id: sign-in-with-frely-domains -->
 
-The platform owner grants a domain suffix, for example `partner.com`, to one operator. The operator then opens hosts under that suffix, either one host (`shop.partner.com`) or one level of subdomains (`*.partner.com`). An app's site URL and every redirect URI must be on a host the app owner's grant opens. A host that is not open answers `app_host_not_allowed`. Ask the platform owner for a grant when the operator has none.
+Registering an app needs the `website.publish` capability. It comes with a plan, and an operator can resell it to its own customers through a plan like any other capability. No other grant is needed.
+
+An app can sit on:
+
+- A host one level below the platform's own domain, such as `shop.frely.cloud`. It works at once.
+- A domain the owner controls. The app is saved unpublished with its sign-in switched off. The console shows a DNS TXT record, `_frely-verify.<host>` with the value `frely-site-verification=<token>`. Add the record, then press Verify domain. A match publishes the app and switches sign-in on. Changing the host starts the check again.
+
+A host the platform serves itself, or one another app already uses, is refused (`app_domain_reserved`, `app_domain_taken`). An app that is not verified answers `app_domain_unverified` with the record to add.
 
 ## How does the app sign a user in?
 <!-- id: sign-in-with-frely-flow -->
@@ -42,7 +49,6 @@ Prerequisites: a registered app with its client ID, client secret and at least o
 | Error | Cause | Fix |
 | --- | --- | --- |
 | `invalid_redirect_uri` | The redirect URI is not registered for the app. | Add it in the Creator Console. |
-| `app_host_not_allowed` | The host is outside the owner's domain grant. | Ask the operator to open the host. |
 | `invalid_grant` | The code expired, was used, or the PKCE verifier does not match. | Start the sign-in again. |
 
 ## How does the app read the user's Teams?

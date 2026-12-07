@@ -32,7 +32,7 @@ Tell the user about each point above that matters for their task. Do not claim t
 ## How does the owner register a website?
 <!-- id: website-points-register -->
 
-Prerequisites: a Frely account with the `website.publish` capability, and a website on a host that the owner's domain grant opens (see [Sign in with Frely](./sign-in-with-frely.md)). A host outside the grant is refused (`app_host_not_allowed`).
+Prerequisites: a Frely account with the `website.publish` capability, and a website on a platform subdomain or on a domain the owner verifies with a DNS TXT record (see [Sign in with Frely](./sign-in-with-frely.md)). An own domain stays unpublished until the record is confirmed (`app_domain_unverified`).
 
 The Creator Console (Create > MCP page, card "Your websites") calls `POST https://frely.cloud/api/user/creator/websites` with the owner's signed-in browser session. The body:
 
@@ -41,7 +41,7 @@ The Creator Console (Create > MCP page, card "Your websites") calls `POST https:
 | `slug` | string | 1 to 40 lowercase letters, digits or hyphens. Saving the same `slug` again updates the website. |
 | `displayName` | string | 1 to 120 characters. The buyer sees it in the mail and on the payment page. |
 | `description` | string, optional | Up to 1000 characters. |
-| `siteUrl` | string | `https://` address on a host the owner's domain grant opens. |
+| `siteUrl` | string | `https://` address on a platform subdomain or on the owner's own verified domain. |
 | `redirectUris` | string array, optional | Sign-in redirect addresses on the same host. Needed only for Sign in with Frely. |
 | `creditUnitsPerPoint` | integer, optional | Leave out for an app that only uses login. Credit units one point is worth. 1 USD is 1,000,000 units, so `80000` makes 100 points cost $8. |
 | `maxPointsPerUse` | integer, optional | Leave out for an app that only uses login. The most points one `POST /usages` may hold, 1 to 1,000,000. |

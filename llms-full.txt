@@ -727,7 +727,14 @@ Scopes the app can ask for:
 ## Which domains can an app use?
 <!-- id: sign-in-with-frely-domains -->
 
-The platform owner grants a domain suffix, for example `partner.com`, to one operator. The operator then opens hosts under that suffix, either one host (`shop.partner.com`) or one level of subdomains (`*.partner.com`). An app's site URL and every redirect URI must be on a host the app owner's grant opens. A host that is not open answers `app_host_not_allowed`. Ask the platform owner for a grant when the operator has none.
+Registering an app needs the `website.publish` capability. It comes with a plan, and an operator can resell it to its own customers through a plan like any other capability. No other grant is needed.
+
+An app can sit on:
+
+- A host one level below the platform's own domain, such as `shop.frely.cloud`. It works at once.
+- A domain the owner controls. The app is saved unpublished with its sign-in switched off. The console shows a DNS TXT record, `_frely-verify.<host>` with the value `frely-site-verification=<token>`. Add the record, then press Verify domain. A match publishes the app and switches sign-in on. Changing the host starts the check again.
+
+A host the platform serves itself, or one another app already uses, is refused (`app_domain_reserved`, `app_domain_taken`). An app that is not verified answers `app_domain_unverified` with the record to add.
 
 ## How does the app sign a user in?
 <!-- id: sign-in-with-frely-flow -->
@@ -743,7 +750,6 @@ Prerequisites: a registered app with its client ID, client secret and at least o
 | Error | Cause | Fix |
 | --- | --- | --- |
 | `invalid_redirect_uri` | The redirect URI is not registered for the app. | Add it in the Creator Console. |
-| `app_host_not_allowed` | The host is outside the owner's domain grant. | Ask the operator to open the host. |
 | `invalid_grant` | The code expired, was used, or the PKCE verifier does not match. | Start the sign-in again. |
 
 ## How does the app read the user's Teams?
@@ -889,7 +895,7 @@ Tell the user about each point above that matters for their task. Do not claim t
 ## How does the owner register a website?
 <!-- id: website-points-register -->
 
-Prerequisites: a Frely account with the `website.publish` capability, and a website on a host that the owner's domain grant opens (see [Sign in with Frely](./sign-in-with-frely.md)). A host outside the grant is refused (`app_host_not_allowed`).
+Prerequisites: a Frely account with the `website.publish` capability, and a website on a platform subdomain or on a domain the owner verifies with a DNS TXT record (see [Sign in with Frely](./sign-in-with-frely.md)). An own domain stays unpublished until the record is confirmed (`app_domain_unverified`).
 
 The Creator Console (Create > MCP page, card "Your websites") calls `POST https://frely.cloud/api/user/creator/websites` with the owner's signed-in browser session. The body:
 
@@ -898,7 +904,7 @@ The Creator Console (Create > MCP page, card "Your websites") calls `POST https:
 | `slug` | string | 1 to 40 lowercase letters, digits or hyphens. Saving the same `slug` again updates the website. |
 | `displayName` | string | 1 to 120 characters. The buyer sees it in the mail and on the payment page. |
 | `description` | string, optional | Up to 1000 characters. |
-| `siteUrl` | string | `https://` address on a host the owner's domain grant opens. |
+| `siteUrl` | string | `https://` address on a platform subdomain or on the owner's own verified domain. |
 | `redirectUris` | string array, optional | Sign-in redirect addresses on the same host. Needed only for Sign in with Frely. |
 | `creditUnitsPerPoint` | integer, optional | Leave out for an app that only uses login. Credit units one point is worth. 1 USD is 1,000,000 units, so `80000` makes 100 points cost $8. |
 | `maxPointsPerUse` | integer, optional | Leave out for an app that only uses login. The most points one `POST /usages` may hold, 1 to 1,000,000. |
