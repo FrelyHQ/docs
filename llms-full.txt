@@ -321,7 +321,7 @@ Source: https://cli.frely.cloud/docs/help/publish-a-skill/
 
 Run `frely item publish <folder>` in a terminal where you are signed in (`frely login`). The folder holds `SKILL.md` with `name` and `description` in its frontmatter. The command packs the folder, uploads it as a new version of the item `<your-username>/<slug>` and prints the version and the install command `frely item install <your-username>/<slug>`. The slug defaults to the `name` in `SKILL.md`; `--slug <slug>` sets another one (1-40 lowercase letters, digits or hyphens). Publishing the same slug again adds a new version, and an installed copy updates with `frely item update <folder>`.
 
-Left out of the package: files and folders whose name starts with `.`, `skills-config` and `node_modules`. A symbolic link stops the command. The command checks the free-tier limits before it uploads: at most 64 files, 64 KB per file and 128 KB in total. `--premium <path>` marks a file, or a folder when the path ends in `/`, that only buyers with a pass receive; `SKILL.md` is always free. A new slug counts toward the number of Skills and Prompts you may hold: 100 on the Free plan, unlisted ones included, while a new version of an existing slug takes none. Who can see a Skill is a separate step: a new Skill is unlisted until you show it on your profile page (one item on the Free plan). When you reach the limit, unpublish a Skill you no longer need and delete it from the row menu in your Prompts and Skills list (it cannot be deleted while a buyer's pass is still running), or upgrade your plan. Frely scans the new version. Anyone who installs the Skill can read its free files, so keep secrets out of the folder.
+Left out of the package: files and folders whose name starts with `.`, `skills-config` and `node_modules`. A symbolic link stops the command. The command checks the limits of an unlisted Skill before it uploads: at most 256 files, 256 KB per file and 1 MB in total. Any account can publish an unlisted Skill. A Skill you show on your profile page, put in a Team or list for everyone must fit 64 files, 64 KB per file, 128 KB in total and 256 KB zipped: a new version of such a Skill that is larger is refused, and so is changing an unlisted Skill that is larger to one of those levels (error `cloud_skill_too_large_to_list`); make it smaller, publish a new version, then change the level. `--premium <path>` marks a file, or a folder when the path ends in `/`, that only buyers with a pass receive; `SKILL.md` is always free. A new slug counts toward the number of Skills and Prompts you may hold: 100 on the Free plan, unlisted ones included, while a new version of an existing slug takes none. Who can see a Skill is a separate step: a new Skill is unlisted until you show it on your profile page (one item on the Free plan), put it in a Team or list it for everyone, and only those levels use a slot. When you reach the limit, unpublish a Skill you no longer need and delete it from the row menu in your Prompts and Skills list (it cannot be deleted while a buyer's pass is still running), or upgrade your plan. Frely scans the new version. Anyone who installs the Skill can read its free files, so keep secrets out of the folder.
 
 Related: [Install a Frely Agent, Prompt or Skill](./install-agents-and-items.md) · [Commands](./commands.md)
 
@@ -350,6 +350,35 @@ To use a model only from tasks on this computer, without sharing it, register it
 `frely provider share` was removed. Replace it with `frely service share model` in your scripts.
 
 Related: [Frely App (My Devices)](https://frely.cloud/app/) · [README](https://github.com/FrelyHQ/frely-cli/blob/main/README.md)
+
+## How do I make a Skill required for my Team?
+
+Source: https://cli.frely.cloud/docs/help/team-skills/
+
+# How do I make a Skill required for my Team?
+
+A Team owner, or a member who was given the Skill management permission (`team.skill.manage`), can require a Skill for the Team. Every member's computer that runs the Frely background service then installs the Skill and keeps it up to date, without a command from the member.
+
+1. Publish the Skill and open it to the Team: set its level to the Team in the Web console (Prompts and Skills, the Skill's level). Only a published Skill that is open to that Team can be required.
+2. Open the Team page in the Web console and choose the Skills tab. Each Skill open to the Team is a row with a Required switch and a Version menu.
+3. Turn Required on. Version "Latest" follows every new version the author publishes. Choose a number (for example v3) to lock the Team on that version: members get exactly that version, and a new version does not reach them until you change the menu.
+
+From a terminal you can do the same with `frely api call teams.skills.list`, `teams.skills.require` (`{"teamId":"<id>","skill":"<username>/<name>","version":3}`, `version` is optional) and `teams.skills.unrequire`.
+
+On a member's computer, the background service checks every 10 minutes, and `frely item update` with no folder checks at once. For each required Skill:
+
+| Situation | What happens |
+| --- | --- |
+| Not installed | It is installed in `~/.agents/skills`, and linked into the other agents installed on the computer, like `frely item install`. |
+| Installed at another version | An unedited folder is updated (or set back, for a locked version). A folder you edited is left as it is. |
+| The paid part needs a pass you do not hold | The Skill is skipped. `frely item status <username>/<name>` shows why. |
+| You removed it with `frely item remove` | It stays off. Install it again by hand and the Team keeps it up to date again. |
+| The Team stops requiring it | The folder stays installed; it only stops following the Team. |
+| The computer is offline or signed out | Nothing happens, and the next check tries again. |
+
+`frely item status <username>/<name>` shows "Required by team <name> (v<N>)" for a required Skill. Members without the permission can read the list in the Skills tab but cannot change it. Restart your agent after a Skill is installed so it rescans its Skills.
+
+Related: [How do I publish a Skill I wrote to Frely?](./publish-a-skill.md) · [Install a Frely Agent, Prompt or Skill](./install-agents-and-items.md)
 
 ## How do I uninstall Frely CLI?
 
