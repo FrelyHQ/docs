@@ -703,6 +703,66 @@ Applicable law can give you rights to access, correct, delete, restrict or objec
 
 Related: [Contact support](https://frely.cloud/support/) · [Privacy Policy](https://frely.cloud/privacy/)
 
+## Sign in with Frely
+
+Source: https://frely.cloud/docs/faq/sign-in-with-frely/
+
+# Sign in with Frely
+
+## What does an app get from Sign in with Frely?
+<!-- id: sign-in-with-frely-overview -->
+
+An app uses Frely as its login, its Team list and its payment. The app registers once in the Creator Console. A user signs in on a Frely page, approves the app, and the app receives the user's identity. Points are optional: an app can use login and Teams only.
+
+Scopes the app can ask for:
+
+| Scope | Result |
+| --- | --- |
+| `openid` | A stable user ID in `sub`. |
+| `email` | The user's email address and whether it is verified. |
+| `profile` | The user's display name. |
+| `team:read` | A `teams` claim with the Teams the app's owner owns and the user belongs to. |
+| `points:use` | The Apps API calls for holding and committing points (see [Charging for a website with points](./website-points.md)). |
+
+## Which domains can an app use?
+<!-- id: sign-in-with-frely-domains -->
+
+The platform owner grants a domain suffix, for example `partner.com`, to one operator. The operator then opens hosts under that suffix, either one host (`shop.partner.com`) or one level of subdomains (`*.partner.com`). An app's site URL and every redirect URI must be on a host the app owner's grant opens. A host that is not open answers `app_host_not_allowed`. Ask the platform owner for a grant when the operator has none.
+
+## How does the app sign a user in?
+<!-- id: sign-in-with-frely-flow -->
+
+Prerequisites: a registered app with its client ID, client secret and at least one redirect URI on the app's own host. The discovery document is at `https://frely.cloud/.well-known/openid-configuration`.
+
+1. Send the browser to the `authorization_endpoint` from the discovery document with `response_type=code`, `client_id`, `redirect_uri`, `scope=openid email profile`, a random `state`, and a PKCE `code_challenge` with `code_challenge_method=S256`.
+2. The user signs in to Frely and approves the app.
+3. Frely redirects to the `redirect_uri` with `code` and `state`. Check that `state` matches.
+4. The app's backend exchanges the code at the `token_endpoint` with its client ID and secret, the `redirect_uri` and the PKCE `code_verifier`.
+5. The app reads the user at the `userinfo_endpoint` with the access token.
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| `invalid_redirect_uri` | The redirect URI is not registered for the app. | Add it in the Creator Console. |
+| `app_host_not_allowed` | The host is outside the owner's domain grant. | Ask the operator to open the host. |
+| `invalid_grant` | The code expired, was used, or the PKCE verifier does not match. | Start the sign-in again. |
+
+## How does the app read the user's Teams?
+<!-- id: sign-in-with-frely-teams -->
+
+With the `team:read` scope, the userinfo answer holds `teams`: a list of `{id, name, role, roles}` for the Teams the app's owner owns and the user belongs to. `role` is `owner` for the Team's owner, otherwise the user's first role in the Team, and `roles` lists them all. Teams owned by anyone else are never listed. Teams are read-only in this version: an app cannot create Teams or change members.
+
+## How does the app learn that a pack started or ended?
+<!-- id: sign-in-with-frely-webhooks -->
+
+The owner sets a webhook URL on the app, on the app's own host, in the Creator Console. Frely shows the webhook secret once. Frely sends a `POST` with a JSON body `{id, type, created, data}` for two event types:
+
+- `pack.purchased`: a buyer's pack that includes the app became active.
+- `pack.ended`: the pack ended or expired.
+
+`data` holds `sub` (the user ID), `planId`, `subscriptionId`, `effectiveStart` and `effectiveEnd`. Each request carries the headers `Frely-Event-Id` and `Frely-Signature: t=<unix seconds>,v1=<hex>`. To verify, compute HMAC-SHA256 of `<t>.<raw body>` with the secret, compare it to `v1`, and reject a `t` that is not recent. Answer with any 2xx status. Frely retries other answers with a growing delay, then stops. Handle repeated events by `id`.
+
+Events cover packs bought after the webhook URL was first set.
+
 ## Using models and API keys
 
 Source: https://frely.cloud/docs/faq/using-models/
@@ -813,7 +873,7 @@ The parts and their order:
 Status on 2026-11-26. The backend, the Apps API and the "Your websites" card are released. These parts are not proven end to end on production:
 
 - A real card payment through the hosted payment page has not been verified. Tests simulate the payment result instead of calling the payment provider.
-- A way to add a website to a Plan from the Creator Console or an API is not available yet. Until it is, a pack cannot be created by an owner, and `packs` in the API answers stay empty.
+- A pack is a Plan that includes the website. The Plan form lists the owner's published websites, and the Plans API accepts `websiteIds`. Making a new version of a Plan keeps its websites.
 - Committed points do not yet pay a seller share. The seller is paid when the buyer buys the pack.
 - Registering a website needs the `website.publish` capability. Only reviewed owners receive it.
 
@@ -822,7 +882,7 @@ Tell the user about each point above that matters for their task. Do not claim t
 ## How does the owner register a website?
 <!-- id: website-points-register -->
 
-Prerequisites: a Frely account with the `website.publish` capability, and a website on `https://<name>.frely.cloud`. Other domains are refused (`website_url_invalid`).
+Prerequisites: a Frely account with the `website.publish` capability, and a website on a host that the owner's domain grant opens (see [Sign in with Frely](./sign-in-with-frely.md)). A host outside the grant is refused (`app_host_not_allowed`).
 
 The Creator Console (Create > MCP page, card "Your websites") calls `POST https://frely.cloud/api/user/creator/websites` with the owner's signed-in browser session. The body:
 
@@ -831,9 +891,10 @@ The Creator Console (Create > MCP page, card "Your websites") calls `POST https:
 | `slug` | string | 1 to 40 lowercase letters, digits or hyphens. Saving the same `slug` again updates the website. |
 | `displayName` | string | 1 to 120 characters. The buyer sees it in the mail and on the payment page. |
 | `description` | string, optional | Up to 1000 characters. |
-| `siteUrl` | string | `https://` address on a `frely.cloud` subdomain. |
-| `creditUnitsPerPoint` | integer | Credit units one point is worth. 1 USD is 1,000,000 units, so `80000` makes 100 points cost $8. |
-| `maxPointsPerUse` | integer | The most points one `POST /usages` may hold, 1 to 1,000,000. |
+| `siteUrl` | string | `https://` address on a host the owner's domain grant opens. |
+| `redirectUris` | string array, optional | Sign-in redirect addresses on the same host. Needed only for Sign in with Frely. |
+| `creditUnitsPerPoint` | integer, optional | Leave out for an app that only uses login. Credit units one point is worth. 1 USD is 1,000,000 units, so `80000` makes 100 points cost $8. |
+| `maxPointsPerUse` | integer, optional | Leave out for an app that only uses login. The most points one `POST /usages` may hold, 1 to 1,000,000. |
 
 Saving publishes the website. The first save answers with `oauthClient.clientId` and `oauthClient.clientSecret`. The secret is shown once and Frely stores only a hash. Keep it in the website backend's secret store. Never put it in a page, a repository, or a prompt.
 

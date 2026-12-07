@@ -35,6 +35,7 @@
 - [Creating and selling on Frely](https://frely.cloud/docs/faq/creating/): Answers for creators on Frely: what you can publish and sell, what buyers receive, and how the privacy of your work is handled.
 - [Devices and the Frely CLI](https://frely.cloud/docs/faq/devices/): Answers about devices and the Frely CLI: installing the CLI, linking a computer to your account, keeping it working, and removing it.
 - [Privacy and your data](https://frely.cloud/docs/faq/privacy-data/): Answers about privacy on Frely: what data Frely stores, for how long, and how to control analytics.
+- [Sign in with Frely](https://frely.cloud/docs/faq/sign-in-with-frely/): How an app signs its users in with Frely (OIDC authorization code with PKCE), reads the user's Teams, and receives webhooks when a pack starts or ends.
 - [Using models and API keys](https://frely.cloud/docs/faq/using-models/): Answers about using models on Frely: API keys, client settings, usage, and what to do when a request fails.
 - [Charging for a website with points](https://frely.cloud/docs/faq/website-points/): How an AI or developer connects a website to Frely points billing: register the website, sign in a buyer with a device code and checkout mail, and spend points with the four Apps API calls.
 - [Use Frely in ChatGPT](https://frely.cloud/docs/chatgpt/): Add Frely to ChatGPT as a connector, then call your Frely models from a chat.
