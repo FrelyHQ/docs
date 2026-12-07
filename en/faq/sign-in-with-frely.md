@@ -61,3 +61,10 @@ The owner sets a webhook URL on the app, on the app's own host, in the Creator C
 `data` holds `sub` (the user ID), `planId`, `subscriptionId`, `effectiveStart` and `effectiveEnd`. Each request carries the headers `Frely-Event-Id` and `Frely-Signature: t=<unix seconds>,v1=<hex>`. To verify, compute HMAC-SHA256 of `<t>.<raw body>` with the secret, compare it to `v1`, and reject a `t` that is not recent. Answer with any 2xx status. Frely retries other answers with a growing delay, then stops. Handle repeated events by `id`.
 
 Events cover packs bought after the webhook URL was first set.
+
+## How does an app test without real payments?
+<!-- id: sign-in-with-frely-test-mode -->
+
+The owner turns on test mode for an app in the Creator Console. Frely creates a second client whose ID starts with `site_test_`, with its own secret shown once. In the Plan form, the owner marks a pack as a test pack. A test pack must cost nothing.
+
+The test client sees and buys only test packs, and the live client sees only live packs. A test token does not work for the live client, and the other way round. Points held with a test token come only from test packs. Webhook bodies carry `livemode: false` for test packs and `livemode: true` for live ones.
