@@ -2,7 +2,7 @@
 title: Charging for a website with points
 description: How an AI or developer connects a website to Frely points billing: register the website, sign in a buyer with a device code and checkout mail, and spend points with the four Apps API calls.
 applies_to: any
-updated: 2026-11-26
+updated: 2026-12-07
 order: 7
 ---
 
@@ -23,7 +23,7 @@ The parts and their order:
 Status on 2026-11-26. The backend, the Apps API and the "Your websites" card are released. These parts are not proven end to end on production:
 
 - A real card payment through the hosted payment page has not been verified. Tests simulate the payment result instead of calling the payment provider.
-- A way to add a website to a Plan from the Creator Console or an API is not available yet. Until it is, a pack cannot be created by an owner, and `packs` in the API answers stay empty.
+- A pack is a Plan that includes the website. The Plan form lists the owner's published websites, and the Plans API accepts `websiteIds`. Making a new version of a Plan keeps its websites.
 - Committed points do not yet pay a seller share. The seller is paid when the buyer buys the pack.
 - Registering a website needs the `website.publish` capability. Only reviewed owners receive it.
 
@@ -32,7 +32,7 @@ Tell the user about each point above that matters for their task. Do not claim t
 ## How does the owner register a website?
 <!-- id: website-points-register -->
 
-Prerequisites: a Frely account with the `website.publish` capability, and a website on `https://<name>.frely.cloud`. Other domains are refused (`website_url_invalid`).
+Prerequisites: a Frely account with the `website.publish` capability, and a website on a platform subdomain or on a domain the owner verifies with a DNS TXT record (see [Sign in with Frely](./sign-in-with-frely.md)). An own domain stays unpublished until the record is confirmed (`app_domain_unverified`).
 
 The Creator Console (Create > MCP page, card "Your websites") calls `POST https://frely.cloud/api/user/creator/websites` with the owner's signed-in browser session. The body:
 
@@ -41,9 +41,10 @@ The Creator Console (Create > MCP page, card "Your websites") calls `POST https:
 | `slug` | string | 1 to 40 lowercase letters, digits or hyphens. Saving the same `slug` again updates the website. |
 | `displayName` | string | 1 to 120 characters. The buyer sees it in the mail and on the payment page. |
 | `description` | string, optional | Up to 1000 characters. |
-| `siteUrl` | string | `https://` address on a `frely.cloud` subdomain. |
-| `creditUnitsPerPoint` | integer | Credit units one point is worth. 1 USD is 1,000,000 units, so `80000` makes 100 points cost $8. |
-| `maxPointsPerUse` | integer | The most points one `POST /usages` may hold, 1 to 1,000,000. |
+| `siteUrl` | string | `https://` address on a platform subdomain or on the owner's own verified domain. |
+| `redirectUris` | string array, optional | Sign-in redirect addresses on the same host. Needed only for Sign in with Frely. |
+| `creditUnitsPerPoint` | integer, optional | Leave out for an app that only uses login. Credit units one point is worth. 1 USD is 1,000,000 units, so `80000` makes 100 points cost $8. |
+| `maxPointsPerUse` | integer, optional | Leave out for an app that only uses login. The most points one `POST /usages` may hold, 1 to 1,000,000. |
 
 Saving publishes the website. The first save answers with `oauthClient.clientId` and `oauthClient.clientSecret`. The secret is shown once and Frely stores only a hash. Keep it in the website backend's secret store. Never put it in a page, a repository, or a prompt.
 
