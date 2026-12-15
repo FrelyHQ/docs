@@ -1,16 +1,14 @@
 ---
-title: FrelyMCP (alternative)
-description: Use FrelyMCP when your AI app cannot run commands: it gives Claude, ChatGPT and other MCP clients access to your computers, cloud tools, models and agents.
+title: FrelyMCP for ChatGPT and Claude
+description: Connect ChatGPT, Claude, and other web agents to your Frely devices, cloud tools, models, and agents.
 applies_to: any
-updated: 2026-11-02
+updated: 2026-12-15
 order: 3
 ---
 
-# FrelyMCP (alternative)
+# FrelyMCP for ChatGPT and Claude
 
-The recommended way to use Frely from an AI agent is the Use Frely with Skill and CLI guide. Choose FrelyMCP instead when your AI app cannot run shell commands, for example ChatGPT or Claude in the browser. It connects with a URL and OAuth.
-
-FrelyMCP is the MCP server for your Frely account. Connect it once and your AI app can reach your own computers, the cloud tools you turned on, and your models and AI agents. You sign in with OAuth; no API key is pasted into the app.
+FrelyMCP is the MCP connector that links web agents such as ChatGPT and Claude to your Frely account. It gives them access to your linked computers, the cloud tools you enable, and your Frely models and agents. Sign in with OAuth. The connector needs no API key.
 
 ## What it does
 <!-- id: what -->
@@ -20,7 +18,7 @@ Local: list the computers linked to your account, read files in a workspace, edi
 ## Before you start
 <!-- id: before -->
 
-You need a Frely account (sign in at frely.cloud). To use the device tools, install the Frely CLI on the computer and link it, as described in the Use Frely with Skill and CLI guide. Models, agents and cloud tools work without a device.
+You need a Frely account. Install the Frely CLI on each computer you want your agent to use. Link each computer to your Frely account. Models, agents, and cloud tools work without a linked computer.
 
 ```sh
 curl -fsSL https://frely.cloud/install.sh | sh
@@ -50,7 +48,11 @@ In ChatGPT, open Settings and go to the section for apps and connectors. Create 
 ## Codex
 <!-- id: codex -->
 
-Run: codex mcp add frelymcp --url https://mcp.frely.cloud/mcp. Codex starts the OAuth sign-in: sign in to Frely and approve access. Do not add a token or an authorization header.
+Run this command. Sign in to Frely in the OAuth window and approve access.
+
+```sh
+codex mcp add frelymcp --url https://mcp.frely.cloud/mcp
+```
 
 ## Install with a config file
 <!-- id: config -->

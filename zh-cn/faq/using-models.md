@@ -2,7 +2,7 @@
 title: 使用模型与 API Key
 description: API Key、客户端设置、用量，以及请求失败时的处理。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
@@ -24,7 +24,7 @@ API tools: `keys.list`, `keys.create`, `keys.set_limits`
 
 https://api.frely.cloud。必须使用 https：纯 http 请求会被拒绝，因此配置为 http://api.frely.cloud 的客户端会失败。同一地址服务所有协议，例如 https://api.frely.cloud/v1/chat/completions、/v1/responses、/v1/messages、/v1/embeddings，以及 /v1/models 的模型列表。有些客户端需要以 /v1 结尾的 base URL（https://api.frely.cloud/v1），并自行拼接端点路径。
 
-Related: [在 Claude 中使用 Frely](https://frely.cloud/docs/claude/) · [在 ChatGPT 中使用 Frely](https://frely.cloud/docs/chatgpt/)
+Related: [在 Claude 中使用 Frely 模型](https://frely.cloud/docs/claude/) · [在 ChatGPT 中使用 Frely 模型](https://frely.cloud/docs/chatgpt/)
 
 Console: [API 测试（显示 base URL 和可直接使用的 curl 命令）](https://frely.cloud/user/library/api-test)
 
@@ -55,16 +55,16 @@ API tools: `request_history.list`
 
 三项内容：你所选协议的公开服务地址（不是内部地址）、你自己的 API Key，以及你的账户可见的公开模型名。你账户中的说明给出了准确取值。
 
-Related: [在 Claude 中使用 Frely](https://frely.cloud/docs/claude/) · [在 ChatGPT 中使用 Frely](https://frely.cloud/docs/chatgpt/)
+Related: [在 Claude 中使用 Frely 模型](https://frely.cloud/docs/claude/) · [在 ChatGPT 中使用 Frely 模型](https://frely.cloud/docs/chatgpt/)
 
 API tools: `models.available`, `keys.list`
 
-## 如何把 Frely 添加到 Claude 或 ChatGPT？
+## 如何将 FrelyMCP 连接到 ChatGPT 或 Claude？
 <!-- id: connector -->
 
-把 Frely 添加为连接器，用 FrelyMCP 地址作为 MCP 服务器 URL，认证选 OAuth，登录 Frely 并批准访问。分步指南展示了每个界面。
+在 ChatGPT 或 Claude 中添加 FrelyMCP 连接器。服务器地址填 `https://mcp.frely.cloud/mcp`，认证方式选 OAuth，然后授权访问你的 Frely 账户。Frely Cloud MCP 指南介绍用于调用 Frely 模型的连接器。
 
-Related: [FrelyMCP 指南](https://frely.cloud/docs/frelymcp/) · [在 Claude 中使用 Frely](https://frely.cloud/docs/claude/) · [在 ChatGPT 中使用 Frely](https://frely.cloud/docs/chatgpt/)
+Related: [FrelyMCP 指南](https://frely.cloud/docs/frelymcp/) · [在 Claude 中使用 Frely 模型](https://frely.cloud/docs/claude/) · [在 ChatGPT 中使用 Frely 模型](https://frely.cloud/docs/chatgpt/)
 
 ## 模型出现在列表里，但我无法调用。
 <!-- id: no-access -->

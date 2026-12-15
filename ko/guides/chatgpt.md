@@ -1,15 +1,15 @@
 ---
-title: ChatGPT에서 Frely 사용하기
-description: Frely를 커넥터로 ChatGPT에 추가한 다음, 채팅에서 내 Frely 모델을 호출하세요.
+title: ChatGPT에서 Frely 모델 사용하기
+description: ChatGPT에 Frely Cloud MCP를 추가해 채팅에서 Frely 모델을 호출하세요.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 1
 name: ChatGPT
 ---
 
-# ChatGPT에서 Frely 사용하기
+# ChatGPT에서 Frely 모델 사용하기
 
-한 번만 연결하면 됩니다. ChatGPT가 Frely에 로그인한 후 내 모델 목록을 조회하고 게시된 모델을 호출할 수 있습니다.
+이 가이드는 ChatGPT에서 Frely 모델의 목록을 조회하고 모델을 호출하는 Frely Cloud MCP 커넥터를 설명합니다. ChatGPT에서 기기, 클라우드 도구, 에이전트를 사용하려면 FrelyMCP 가이드를 참고하세요.
 
 ## 시작하기 전에
 <!-- id: before -->

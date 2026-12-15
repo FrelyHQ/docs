@@ -1,15 +1,15 @@
 ---
-title: ClaudeでFrelyを使う
-description: FrelyをカスタムコネクターとしてClaudeに、MCPサーバーとしてClaude Codeに追加します。
+title: Claude で Frely のモデルを使う
+description: Claude または Claude Code に Frely Cloud MCP を追加し、Frely のモデルを一覧表示して呼び出します。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 2
 name: Claude
 ---
 
-# ClaudeでFrelyを使う
+# Claude で Frely のモデルを使う
 
-一度接続するだけです。ClaudeがFrelyにサインインすると、あなたのモデルの一覧表示や、公開済みモデルの呼び出しができるようになります。
+このガイドでは、Claude や Claude Code で Frely のモデルを一覧表示し、呼び出すためのコネクターである Frely Cloud MCP を紹介します。デバイス、クラウドツール、エージェントを Claude から利用する手順は FrelyMCP ガイドに記載しています。
 
 ## 始める前に
 <!-- id: before -->

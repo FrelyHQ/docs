@@ -2,13 +2,13 @@
 title: Skill과 CLI로 Frely 사용하기
 description: Frely CLI와 그 Skill을 설치하여 AI 에이전트가 Frely 계정을 사용하고 터미널에서 내 컴퓨터를 제어할 수 있도록 하세요.
 applies_to: any
-updated: 2026-11-25
+updated: 2026-12-15
 order: 0
 ---
 
 # Skill과 CLI로 Frely 사용하기
 
-Frely CLI는 Frely 계정을 위한 명령줄 도구입니다. CLI의 Skill은 셸을 사용할 수 있는 AI 에이전트(Claude Code, Codex, pi 등)에게 이 명령줄 사용법을 가르쳐 줍니다. 즉, 로그인하고, Frely 계정을 호출하고, 구매한 항목을 설치하고, 내 컴퓨터에서 명령을 실행하는 방법입니다. AI 에이전트에서 Frely를 사용할 때는 이 방법을 권장합니다. AI 앱이 명령을 실행할 수 없다면 대안인 FrelyMCP 가이드를 대신 사용하세요.
+Frely CLI를 사용하면 Claude Code, Codex, pi 같은 터미널 기반 에이전트가 Frely 계정에 접근할 수 있습니다. Frely Skill은 에이전트에 로그인, 계정 도구 사용, 구매한 항목 설치, 연결된 컴퓨터에서의 명령 실행 방법을 알려 줍니다. FrelyMCP는 ChatGPT, Claude 같은 웹 에이전트를 Frely 계정에 연결합니다.
 
 ## 시작하기 전에
 <!-- id: before -->

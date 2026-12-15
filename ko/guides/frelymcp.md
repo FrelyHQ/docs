@@ -1,14 +1,14 @@
 ---
-title: FrelyMCP
-description: FrelyMCP는 Claude, ChatGPT 등 MCP 클라이언트에 내 컴퓨터, 클라우드 도구, 그리고 Frely 계정의 모델과 AI 에이전트에 대한 접근을 제공합니다.
+title: ChatGPT와 Claude용 FrelyMCP
+description: ChatGPT, Claude 같은 웹 에이전트를 Frely에 연결해 기기, 클라우드 도구, 모델, 에이전트를 사용하세요.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
-# FrelyMCP
+# ChatGPT와 Claude용 FrelyMCP
 
-FrelyMCP는 Frely 계정을 위한 MCP 서버입니다. 한 번만 연결해 두면 AI 앱에서 내 컴퓨터, 켜 둔 클라우드 도구, 그리고 내 모델과 AI 에이전트에 접근할 수 있습니다. OAuth로 로그인하며 API 키를 앱에 붙여넣을 필요가 없습니다.
+FrelyMCP는 ChatGPT, Claude 같은 웹 에이전트를 Frely 계정에 연결하는 MCP 커넥터입니다. 웹 에이전트는 연결된 컴퓨터, 활성화한 클라우드 도구, Frely 모델과 에이전트를 사용할 수 있습니다. OAuth로 인증합니다. API 키는 필요하지 않습니다.
 
 ## 주요 기능
 <!-- id: what -->
@@ -18,7 +18,7 @@ FrelyMCP는 Frely 계정을 위한 MCP 서버입니다. 한 번만 연결해 두
 ## 시작하기 전에
 <!-- id: before -->
 
-Frely 계정이 필요합니다(frely.cloud에서 로그인하세요). 기기 도구를 사용하려면 컴퓨터에 Frely CLI를 설치하고 연결하세요. 모델, 에이전트, 클라우드 도구는 기기 없이도 동작합니다.
+Frely 계정이 필요합니다. 에이전트가 사용할 컴퓨터에 Frely CLI를 설치하고 컴퓨터를 Frely 계정에 연결하세요. 모델, 에이전트, 클라우드 도구를 쓰는 데는 컴퓨터 연결이 필요하지 않습니다.
 
 ```sh
 curl -fsSL https://frely.cloud/install.sh | sh
@@ -44,6 +44,15 @@ Claude에서 Settings(설정)를 열고 Connectors(커넥터)로 이동한 다�
 <!-- id: chatgpt -->
 
 ChatGPT에서 Settings를 열고 앱 및 커넥터 섹션으로 이동하세요. 새 커넥터를 만들고 위 주소를 붙여넣은 다음 OAuth를 선택하고 Frely에 로그인하세요. ChatGPT 요금제에 따라 사용자 지정 커넥터에는 개발자 모드가 필요할 수 있습니다.
+
+## Codex
+<!-- id: codex -->
+
+이 명령을 실행하세요. OAuth 창에서 Frely에 로그인하고 접근을 승인하세요.
+
+```sh
+codex mcp add frelymcp --url https://mcp.frely.cloud/mcp
+```
 
 ## 설정 파일로 설치하기
 <!-- id: config -->

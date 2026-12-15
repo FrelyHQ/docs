@@ -1,15 +1,15 @@
 ---
-title: Использование Frely в ChatGPT
-description: Добавьте Frely в ChatGPT как коннектор, а затем вызывайте свои модели Frely из чата.
+title: Модели Frely в ChatGPT
+description: Добавьте коннектор Frely Cloud MCP в ChatGPT, чтобы вызывать модели Frely из чата.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 1
 name: ChatGPT
 ---
 
-# Использование Frely в ChatGPT
+# Модели Frely в ChatGPT
 
-Подключитесь один раз. ChatGPT выполняет вход в Frely и после этого может выводить список ваших моделей и вызывать опубликованные модели.
+В этом руководстве описан Frely Cloud MCP, коннектор для просмотра списка моделей Frely и их вызова из ChatGPT. Доступ ChatGPT к вашим устройствам, облачным инструментам и агентам описан в руководстве по FrelyMCP.
 
 ## Перед началом
 <!-- id: before -->

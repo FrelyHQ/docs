@@ -1,15 +1,15 @@
 ---
-title: 在 ChatGPT 中使用 Frely
-description: 把 Frely 作为连接器添加到 ChatGPT，然后在对话中调用你的 Frely 模型。
+title: 在 ChatGPT 中使用 Frely 模型
+description: 将 Frely Cloud MCP 添加到 ChatGPT，在对话中调用 Frely 模型。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 1
 name: ChatGPT
 ---
 
-# 在 ChatGPT 中使用 Frely
+# 在 ChatGPT 中使用 Frely 模型
 
-只需连接一次。ChatGPT 登录 Frely 后，可以列出你的模型并调用已发布的模型。
+本指南介绍 Frely Cloud MCP。ChatGPT 可用这个连接器列出和调用 Frely 模型。FrelyMCP 指南介绍如何让 ChatGPT 使用你的设备、云端工具和 Agent。
 
 ## 开始之前
 <!-- id: before -->

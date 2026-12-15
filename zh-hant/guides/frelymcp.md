@@ -1,14 +1,14 @@
 ---
-title: FrelyMCP
-description: FrelyMCP 讓 Claude、ChatGPT 及其他 MCP 用戶端存取你自己的電腦、雲端工具，以及你 Frely 帳戶內的模型與 AI Agent。
+title: FrelyMCP：連接 ChatGPT 和 Claude
+description: 將 ChatGPT、Claude 等網頁 Agent 接駁至 Frely，使用你的裝置、雲端工具、模型和 Agent。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
-# FrelyMCP
+# FrelyMCP：連接 ChatGPT 和 Claude
 
-FrelyMCP 是你 Frely 帳戶的 MCP 伺服器。只需連接一次，你的 AI 應用程式即可存取你自己的電腦、你已開啟的雲端工具，以及你的模型和 AI Agent。你以 OAuth 登入；無需把 API Key 貼進應用程式。
+FrelyMCP 是連接 ChatGPT、Claude 等網頁 Agent 與 Frely 帳戶的 MCP 連接器。網頁 Agent 可以使用你連結的電腦、你啟用的雲端工具，以及 Frely 帳戶內的模型和 Agent。連接器使用 OAuth 授權，毋須 API Key。
 
 ## 功能
 <!-- id: what -->
@@ -18,7 +18,7 @@ FrelyMCP 是你 Frely 帳戶的 MCP 伺服器。只需連接一次，你的 AI �
 ## 開始之前
 <!-- id: before -->
 
-你需要一個 Frely 帳戶（在 frely.cloud 登入）。如要使用裝置工具，請在電腦上安裝 Frely CLI 並完成連結。模型、Agent 和雲端工具無需裝置即可使用。
+你需要一個 Frely 帳戶。為需要交由 Agent 操作的電腦安裝 Frely CLI，並將電腦連結至 Frely 帳戶。模型、Agent 和雲端工具毋須連結電腦。
 
 ```sh
 curl -fsSL https://frely.cloud/install.sh | sh
@@ -44,6 +44,15 @@ https://mcp.frely.cloud/mcp
 <!-- id: chatgpt -->
 
 在 ChatGPT 中，開啟 Settings，前往應用程式與連接器一節。建立新的連接器，貼上以上地址，選擇 OAuth 並登入 Frely。視乎你的 ChatGPT 方案，自訂連接器可能需要開發者模式。
+
+## Codex
+<!-- id: codex -->
+
+執行此指令。在 OAuth 視窗登入 Frely 並授權。
+
+```sh
+codex mcp add frelymcp --url https://mcp.frely.cloud/mcp
+```
 
 ## 使用設定檔安裝
 <!-- id: config -->
