@@ -38,7 +38,7 @@
 - [Privacy and your data](https://frely.cloud/docs/faq/privacy-data/): Answers about privacy on Frely: what data Frely stores, for how long, and how to control analytics.
 - [Using models and API keys](https://frely.cloud/docs/faq/using-models/): Answers about using models on Frely: API keys, client settings, usage, and what to do when a request fails.
 - [Charging for a website with points](https://frely.cloud/docs/faq/website-points/): How an AI or developer connects a website to Frely points billing: register the website, sign in a buyer with a device code and checkout mail, and spend points with the four Apps API calls.
-- [Use Frely in ChatGPT](https://frely.cloud/docs/chatgpt/): Add Frely to ChatGPT as a connector, then call your Frely models from a chat.
-- [Use Frely in Claude](https://frely.cloud/docs/claude/): Add Frely to Claude as a custom connector, or to Claude Code as an MCP server.
+- [Use Frely models in ChatGPT](https://frely.cloud/docs/chatgpt/): Add the Frely Cloud MCP connector to ChatGPT to call your Frely models from a chat.
+- [Use Frely models in Claude](https://frely.cloud/docs/claude/): Add Frely Cloud MCP to Claude or Claude Code to list and call your Frely models.
 - [Use Frely with Skill and CLI](https://frely.cloud/docs/cli/): Install the Frely CLI and its Skill so your AI agent can use your Frely account and control your own computers from a terminal.
-- [FrelyMCP (alternative)](https://frely.cloud/docs/frelymcp/): Use FrelyMCP when your AI app cannot run commands: it gives Claude, ChatGPT and other MCP clients access to your computers, cloud tools, models and agents.
+- [FrelyMCP for ChatGPT and Claude](https://frely.cloud/docs/frelymcp/): Connect ChatGPT, Claude, and other web agents to your Frely devices, cloud tools, models, and agents.

@@ -2,13 +2,13 @@
 title: 透過 Skill 與 CLI 使用 Frely
 description: 安裝 Frely CLI 及其 Skill，讓你的 AI 代理可以使用你的 Frely 帳戶，並從終端機控制你自己的電腦。
 applies_to: any
-updated: 2026-11-25
+updated: 2026-12-15
 order: 0
 ---
 
 # 透過 Skill 與 CLI 使用 Frely
 
-Frely CLI 是你 Frely 帳戶的命令列。它的 Skill 會教導具備 shell 的 AI 代理（如 Claude Code、Codex、pi 等）使用該命令列：登入、呼叫你的 Frely 帳戶、安裝你購買的項目，並在你自己的電腦上執行命令。這是透過 AI 代理使用 Frely 的建議方式。如果你的 AI 應用程式無法執行命令，請改用 FrelyMCP 指南（另一種做法）。
+Frely CLI 讓 Claude Code、Codex、pi 等終端機 Agent 使用你的 Frely 帳戶。Frely Skill 教 Agent 登入、使用帳戶工具、安裝你購買的項目，以及在連結的電腦上執行指令。FrelyMCP 連接 ChatGPT、Claude 等網頁 Agent。
 
 ## 開始之前
 <!-- id: before -->

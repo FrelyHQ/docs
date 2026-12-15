@@ -2,13 +2,13 @@
 title: Use Frely with Skill and CLI
 description: Install the Frely CLI and its Skill so your AI agent can use your Frely account and control your own computers from a terminal.
 applies_to: any
-updated: 2026-11-25
+updated: 2026-12-15
 order: 0
 ---
 
 # Use Frely with Skill and CLI
 
-The Frely CLI is the command line for your Frely account. Its Skill teaches an AI agent that has a shell (Claude Code, Codex, pi and similar) to use that command line: sign in, call your Frely account, install what you bought, and run commands on your own computers. This is the recommended way to use Frely from an AI agent. If your AI app cannot run commands, use the FrelyMCP guide (the alternative) instead.
+The Frely CLI gives terminal-based agents such as Claude Code, Codex, and pi access to your Frely account. The Frely Skill teaches these agents to sign in, use account tools, install items you bought, and run commands on your linked computers. FrelyMCP connects web agents such as ChatGPT and Claude to your Frely account.
 
 ## Before you start
 <!-- id: before -->
