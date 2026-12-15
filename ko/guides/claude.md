@@ -1,15 +1,15 @@
 ---
-title: Claude에서 Frely 사용하기
-description: Frely를 Claude에 커스텀 커넥터로 추가하거나, Claude Code에는 MCP 서버로 추가합니다.
+title: Claude에서 Frely 모델 사용하기
+description: Claude 또는 Claude Code에 Frely Cloud MCP를 추가해 Frely 모델의 목록을 조회하고 모델을 호출하세요.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 2
 name: Claude
 ---
 
-# Claude에서 Frely 사용하기
+# Claude에서 Frely 모델 사용하기
 
-한 번만 연결하면 됩니다. Claude가 Frely에 로그인하면 내 모델 목록을 조회하고 공개된 모델을 호출할 수 있습니다.
+이 가이드는 Claude와 Claude Code에서 Frely 모델의 목록을 조회하고 모델을 호출하는 Frely Cloud MCP 커넥터를 설명합니다. Claude에서 기기, 클라우드 도구, 에이전트를 사용하려면 FrelyMCP 가이드를 참고하세요.
 
 ## 시작하기 전에
 <!-- id: before -->
@@ -50,7 +50,7 @@ name: Claude
 3. 대신 모델 하나를 Skill로 추가하려면 Frely CLI를 설치하고, frely login을 실행한 다음 모델을 설치하세요:
 
    ```sh
-   frely agent install <model-link> --host claude-code
+   frely item install <model-link> --host claude-code
    ```
 
 ## 문제가 발생하면

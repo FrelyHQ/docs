@@ -1,15 +1,15 @@
 ---
-title: 在 Claude 中使用 Frely
-description: 將 Frely 作為自訂連接器新增至 Claude，或作為 MCP 伺服器新增至 Claude Code。
+title: 在 Claude 使用 Frely 模型
+description: 將 Frely Cloud MCP 加入 Claude 或 Claude Code，列出和呼叫 Frely 模型。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 2
 name: Claude
 ---
 
-# 在 Claude 中使用 Frely
+# 在 Claude 使用 Frely 模型
 
-只需連接一次。Claude 會登入 Frely，之後即可列出你的模型並呼叫已發佈的模型。
+本指南介紹 Frely Cloud MCP。Claude 和 Claude Code 可以用這個連接器列出和呼叫 Frely 模型。FrelyMCP 指南介紹如何讓 Claude 使用你的裝置、雲端工具和 Agent。
 
 ## 開始之前
 <!-- id: before -->
@@ -50,7 +50,7 @@ name: Claude
 3. 如想改為將單一模型新增為 Skill，請安裝 Frely CLI、執行 frely login，然後安裝該模型：
 
    ```sh
-   frely agent install <model-link> --host claude-code
+   frely item install <model-link> --host claude-code
    ```
 
 ## 如果無法正常運作

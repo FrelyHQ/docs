@@ -1,14 +1,14 @@
 ---
-title: FrelyMCP
-description: FrelyMCP da a Claude, ChatGPT y otros clientes MCP acceso a tus propias computadoras, herramientas en la nube y los modelos y agentes de IA de tu cuenta de Frely.
+title: FrelyMCP para ChatGPT y Claude
+description: Conecta ChatGPT, Claude y otros agentes web a Frely para usar tus dispositivos, herramientas en la nube, modelos y agentes.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
-# FrelyMCP
+# FrelyMCP para ChatGPT y Claude
 
-FrelyMCP es el servidor MCP de tu cuenta de Frely. Conéctalo una vez y tu app de IA podrá acceder a tus propias computadoras, a las herramientas en la nube que activaste y a tus modelos y agentes de IA. Inicias sesión con OAuth; no se pega ninguna API Key en la app.
+FrelyMCP es el conector MCP que vincula agentes web como ChatGPT y Claude con tu cuenta de Frely. Estos agentes pueden usar tus computadoras vinculadas, las herramientas en la nube que actives y tus modelos y agentes de Frely. La conexión usa OAuth. El conector no requiere una clave de API.
 
 ## Qué hace
 <!-- id: what -->
@@ -18,12 +18,12 @@ Local: enumera las computadoras vinculadas a tu cuenta, lee archivos en un works
 ## Antes de empezar
 <!-- id: before -->
 
-Necesitas una cuenta de Frely (inicia sesión en frely.cloud). Para usar las herramientas del dispositivo, instala Frely CLI en la computadora y vincúlala. Los modelos, los agentes y las herramientas en la nube funcionan sin un dispositivo.
+Necesitas una cuenta de Frely. Instala Frely CLI en cada computadora que quieras usar con el agente y vincúlala con tu cuenta. Los modelos, los agentes y las herramientas en la nube funcionan sin una computadora vinculada.
 
 ```sh
 curl -fsSL https://frely.cloud/install.sh | sh
 frely login
-frely mcp start
+frely link on
 ```
 
 ## Conecta tu app de IA
@@ -44,6 +44,15 @@ En Claude, abre Settings (Configuración), ve a Connectors (Conectores), elige A
 <!-- id: chatgpt -->
 
 En ChatGPT, abre Settings y ve a la sección de apps y conectores. Crea un conector nuevo, pega la dirección de arriba, elige OAuth e inicia sesión en Frely. Los conectores personalizados pueden requerir el modo de desarrollador, según tu plan de ChatGPT.
+
+## Codex
+<!-- id: codex -->
+
+Ejecuta este comando. Inicia sesión en Frely en la ventana de OAuth y autoriza el acceso.
+
+```sh
+codex mcp add frelymcp --url https://mcp.frely.cloud/mcp
+```
 
 ## Instalación con un archivo de configuración
 <!-- id: config -->
@@ -92,4 +101,4 @@ Las llamadas a las herramientas del dispositivo (read, edit_file, process, web_f
 ## Si algo no funciona
 <!-- id: help -->
 
-Si list_devices no muestra ningún dispositivo, ejecuta frely mcp start en la computadora y verifica que el CLI haya iniciado sesión en la misma cuenta de Frely. Si un dispositivo está fuera de línea, enciende la computadora y ejecuta el mismo comando. Otras preguntas: support@frely.cloud.
+Si list_devices no muestra ningún dispositivo, ejecuta frely link on en la computadora y verifica que el CLI haya iniciado sesión en la misma cuenta de Frely. Si un dispositivo está fuera de línea, enciende la computadora y ejecuta el mismo comando. Otras preguntas: support@frely.cloud.

@@ -1,15 +1,15 @@
 ---
-title: 在 ChatGPT 中使用 Frely
-description: 將 Frely 作為連接器新增至 ChatGPT，然後在對話中呼叫你的 Frely 模型。
+title: 在 ChatGPT 使用 Frely 模型
+description: 將 Frely Cloud MCP 加入 ChatGPT，在對話中呼叫 Frely 模型。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 1
 name: ChatGPT
 ---
 
-# 在 ChatGPT 中使用 Frely
+# 在 ChatGPT 使用 Frely 模型
 
-只需連接一次。ChatGPT 會登入 Frely，之後即可列出你的模型，並呼叫已發佈的模型。
+本指南介紹 Frely Cloud MCP。ChatGPT 可以用這個連接器列出和呼叫 Frely 模型。FrelyMCP 指南介紹如何讓 ChatGPT 使用你的裝置、雲端工具和 Agent。
 
 ## 開始之前
 <!-- id: before -->
@@ -59,7 +59,7 @@ name: ChatGPT
 3. 將模型安裝為 ChatGPT Skill。使用其安裝說明中的模型連結：
 
    ```sh
-   frely agent install <model-link> --host chatgpt
+   frely item install <model-link> --host chatgpt
    ```
 
 ## 如果無法正常運作

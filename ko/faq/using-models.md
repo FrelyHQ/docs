@@ -2,7 +2,7 @@
 title: 모델 및 API 키 사용하기
 description: API 키, 클라이언트 설정, 사용량, 요청이 실패했을 때의 대처 방법.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
@@ -24,7 +24,7 @@ API tools: `keys.list`, `keys.create`, `keys.set_limits`
 
 https://api.frely.cloud입니다. 항상 https를 사용하세요. 일반 http로 보낸 요청은 거부되므로 http://api.frely.cloud로 설정한 클라이언트는 실패합니다. 모든 프로토콜에 같은 주소가 사용됩니다. 예를 들어 https://api.frely.cloud/v1/chat/completions, /v1/responses, /v1/messages, /v1/embeddings 및 /v1/models의 모델 목록이 있습니다. 일부 클라이언트는 끝에 /v1이 붙은 베이스 URL(https://api.frely.cloud/v1)을 요구하며, 엔드포인트 경로는 클라이언트가 직접 추가합니다.
 
-Related: [Claude에서 Frely 사용하기](https://frely.cloud/docs/claude/) · [ChatGPT에서 Frely 사용하기](https://frely.cloud/docs/chatgpt/)
+Related: [Claude에서 Frely 모델 사용하기](https://frely.cloud/docs/claude/) · [ChatGPT에서 Frely 모델 사용하기](https://frely.cloud/docs/chatgpt/)
 
 Console: [API 테스트 (베이스 URL과 바로 쓸 수 있는 curl 명령 표시)](https://frely.cloud/user/library/api-test)
 
@@ -55,16 +55,16 @@ API tools: `request_history.list`
 
 세 가지 값입니다. 선택한 프로토콜의 공개 서비스 주소(내부 주소가 아님), 본인의 API 키, 계정에서 볼 수 있는 공개 모델 이름. 정확한 값은 계정 안내에 표시됩니다.
 
-Related: [Claude에서 Frely 사용하기](https://frely.cloud/docs/claude/) · [ChatGPT에서 Frely 사용하기](https://frely.cloud/docs/chatgpt/)
+Related: [Claude에서 Frely 모델 사용하기](https://frely.cloud/docs/claude/) · [ChatGPT에서 Frely 모델 사용하기](https://frely.cloud/docs/chatgpt/)
 
 API tools: `models.available`, `keys.list`
 
-## Claude나 ChatGPT에 Frely는 어떻게 추가하나요?
+## FrelyMCP를 ChatGPT나 Claude에 연결하려면 어떻게 하나요?
 <!-- id: connector -->
 
-Frely를 커넥터(connector)로 추가하고, MCP 서버 URL에 FrelyMCP 주소를 입력한 다음, OAuth를 선택하고 Frely에 로그인하여 접근을 승인하세요. 단계별 가이드에서 각 화면을 확인할 수 있습니다.
+ChatGPT 또는 Claude에 FrelyMCP를 커넥터로 추가하세요. 서버 URL에 `https://mcp.frely.cloud/mcp`를 입력하고 OAuth를 선택한 뒤 Frely 계정 접근을 승인하세요. Frely 모델을 호출하는 커넥터는 Frely Cloud MCP 가이드에서 다룹니다.
 
-Related: [FrelyMCP 가이드](https://frely.cloud/docs/frelymcp/) · [Claude에서 Frely 사용하기](https://frely.cloud/docs/claude/) · [ChatGPT에서 Frely 사용하기](https://frely.cloud/docs/chatgpt/)
+Related: [FrelyMCP 가이드](https://frely.cloud/docs/frelymcp/) · [Claude에서 Frely 모델 사용하기](https://frely.cloud/docs/claude/) · [ChatGPT에서 Frely 모델 사용하기](https://frely.cloud/docs/chatgpt/)
 
 ## 모델이 목록에는 보이지만 호출할 수 없습니다.
 <!-- id: no-access -->

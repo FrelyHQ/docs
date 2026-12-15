@@ -1,15 +1,15 @@
 ---
-title: Use Frely in ChatGPT
-description: Add Frely to ChatGPT as a connector, then call your Frely models from a chat.
+title: Use Frely models in ChatGPT
+description: Add the Frely Cloud MCP connector to ChatGPT to call your Frely models from a chat.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 1
 name: ChatGPT
 ---
 
-# Use Frely in ChatGPT
+# Use Frely models in ChatGPT
 
-Connect once. ChatGPT signs in to Frely and can then list your models and call published models.
+This guide covers Frely Cloud MCP, the connector for listing and calling Frely models in ChatGPT. The FrelyMCP guide covers access to your devices, cloud tools, and agents from ChatGPT.
 
 ## Before you start
 <!-- id: before -->
@@ -59,7 +59,7 @@ This route installs the Frely CLI, so ChatGPT needs to run commands on your comp
 3. Install the model as a ChatGPT Skill. Use the model link from its install instructions:
 
    ```sh
-   frely agent install <model-link> --host chatgpt
+   frely item install <model-link> --host chatgpt
    ```
 
 ## If something does not work

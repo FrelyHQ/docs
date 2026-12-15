@@ -1,15 +1,15 @@
 ---
-title: Utilizar o Frely no Claude
-description: Adicione o Frely ao Claude como conector personalizado, ou ao Claude Code como servidor MCP.
+title: Utilizar modelos Frely no Claude
+description: Adicione o Frely Cloud MCP ao Claude ou ao Claude Code para listar e chamar os seus modelos Frely.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 2
 name: Claude
 ---
 
-# Utilizar o Frely no Claude
+# Utilizar modelos Frely no Claude
 
-Ligue uma única vez. O Claude inicia sessão no Frely e pode depois listar os seus modelos e chamar modelos publicados.
+Este guia explica como usar o Frely Cloud MCP para listar e chamar os seus modelos Frely no Claude e no Claude Code. O guia do FrelyMCP explica como dar ao Claude acesso aos seus dispositivos, ferramentas na nuvem e agentes.
 
 ## Antes de começar
 <!-- id: before -->
@@ -50,7 +50,7 @@ Ligue uma única vez. O Claude inicia sessão no Frely e pode depois listar os s
 3. Para adicionar um modelo como Skill em alternativa, instale o Frely CLI, execute frely login e instale o modelo:
 
    ```sh
-   frely agent install <model-link> --host claude-code
+   frely item install <model-link> --host claude-code
    ```
 
 ## Se algo não funcionar

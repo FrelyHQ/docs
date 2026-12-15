@@ -2,7 +2,7 @@
 title: モデルとAPIキーの使い方
 description: APIキー、クライアント設定、利用状況、リクエストが失敗したときの対処法。
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
@@ -24,7 +24,7 @@ API tools: `keys.list`, `keys.create`, `keys.set_limits`
 
 https://api.frely.cloud です。必ず https を使用してください。平文の http によるリクエストは拒否されるため、http://api.frely.cloud と設定したクライアントは失敗します。同じアドレスがすべてのプロトコルに対応しています。たとえば https://api.frely.cloud/v1/chat/completions、/v1/responses、/v1/messages、/v1/embeddings、および /v1/models のモデル一覧です。クライアントによっては、末尾に /v1 を付けたベース URL（https://api.frely.cloud/v1）を入力し、エンドポイントのパスを自分で追加するものがあります。
 
-Related: [ClaudeでFrelyを使う](https://frely.cloud/docs/claude/) · [ChatGPTでFrelyを使う](https://frely.cloud/docs/chatgpt/)
+Related: [Claude で Frely のモデルを使う](https://frely.cloud/docs/claude/) · [ChatGPT で Frely のモデルを使う](https://frely.cloud/docs/chatgpt/)
 
 Console: [APIテスト（ベースURLとすぐに使えるcurlコマンドを表示）](https://frely.cloud/user/library/api-test)
 
@@ -55,16 +55,16 @@ API tools: `request_history.list`
 
 3つの値です。選択したプロトコル用の公開サービスアドレス（内部アドレスではありません）、あなた自身のAPIキー、そしてアカウントから見える公開モデル名。正確な値はアカウントの案内に表示されます。
 
-Related: [ClaudeでFrelyを使う](https://frely.cloud/docs/claude/) · [ChatGPTでFrelyを使う](https://frely.cloud/docs/chatgpt/)
+Related: [Claude で Frely のモデルを使う](https://frely.cloud/docs/claude/) · [ChatGPT で Frely のモデルを使う](https://frely.cloud/docs/chatgpt/)
 
 API tools: `models.available`, `keys.list`
 
-## ClaudeやChatGPTにFrelyを追加するにはどうすればよいですか？
+## FrelyMCP を ChatGPT や Claude に接続するには？
 <!-- id: connector -->
 
-Frely をコネクタ（connector）として追加し、FrelyMCP のアドレスをMCPサーバーURLとして指定し、OAuth を選択して、Frely にサインインしてアクセスを承認してください。手順ガイドに各画面が表示されています。
+ChatGPT または Claude に FrelyMCP をコネクターとして追加します。サーバー URL に `https://mcp.frely.cloud/mcp` を入力し、OAuth を選んで Frely アカウントへのアクセスを許可します。Frely のモデルを呼び出すコネクターは Frely Cloud MCP のガイドで紹介しています。
 
-Related: [FrelyMCPガイド](https://frely.cloud/docs/frelymcp/) · [ClaudeでFrelyを使う](https://frely.cloud/docs/claude/) · [ChatGPTでFrelyを使う](https://frely.cloud/docs/chatgpt/)
+Related: [FrelyMCPガイド](https://frely.cloud/docs/frelymcp/) · [Claude で Frely のモデルを使う](https://frely.cloud/docs/claude/) · [ChatGPT で Frely のモデルを使う](https://frely.cloud/docs/chatgpt/)
 
 ## モデルが一覧に表示されるのに呼び出せません。
 <!-- id: no-access -->

@@ -688,7 +688,7 @@ API tools: `keys.list`, `keys.create`, `keys.set_limits`
 
 https://api.frely.cloud. Always use https: requests over plain http are rejected, so a client configured with http://api.frely.cloud will fail. The same address serves every protocol, for example https://api.frely.cloud/v1/chat/completions, /v1/responses, /v1/messages, /v1/embeddings and the model list at /v1/models. Some clients want the base URL with /v1 on the end (https://api.frely.cloud/v1) and add the endpoint path themselves.
 
-Related: [Use Frely in Claude](https://frely.cloud/docs/claude/) · [Use Frely in ChatGPT](https://frely.cloud/docs/chatgpt/)
+Related: [Use Frely models in Claude](https://frely.cloud/docs/claude/) · [Use Frely models in ChatGPT](https://frely.cloud/docs/chatgpt/)
 
 Console: [API test (shows the base URL and a ready curl command)](https://frely.cloud/user/library/api-test)
 
@@ -719,16 +719,16 @@ API tools: `request_history.list`
 
 Three values: the public service address for the protocol you chose (not an internal address), your own API key, and a public model name that your account can see. Your account instructions show the exact values.
 
-Related: [Use Frely in Claude](https://frely.cloud/docs/claude/) · [Use Frely in ChatGPT](https://frely.cloud/docs/chatgpt/)
+Related: [Use Frely models in Claude](https://frely.cloud/docs/claude/) · [Use Frely models in ChatGPT](https://frely.cloud/docs/chatgpt/)
 
 API tools: `models.available`, `keys.list`
 
-## How do I add Frely to Claude or ChatGPT?
+## How do I connect FrelyMCP to ChatGPT or Claude?
 <!-- id: connector -->
 
-Add Frely as a connector, use the FrelyMCP address as the MCP server URL, choose OAuth, sign in to Frely and approve access. The step-by-step guides show each screen.
+Add FrelyMCP as a connector in ChatGPT or Claude. Set the server URL to `https://mcp.frely.cloud/mcp`, choose OAuth, and approve access to your Frely account. The Frely Cloud MCP guides cover the connector for calling Frely models.
 
-Related: [FrelyMCP guide](https://frely.cloud/docs/frelymcp/) · [Use Frely in Claude](https://frely.cloud/docs/claude/) · [Use Frely in ChatGPT](https://frely.cloud/docs/chatgpt/)
+Related: [FrelyMCP guide](https://frely.cloud/docs/frelymcp/) · [Use Frely models in Claude](https://frely.cloud/docs/claude/) · [Use Frely models in ChatGPT](https://frely.cloud/docs/chatgpt/)
 
 ## A model shows in the list but I cannot call it.
 <!-- id: no-access -->
@@ -755,13 +755,13 @@ Model output can contain errors and Frely does not guarantee accuracy. Review it
 
 Related: [Terms of Service](https://frely.cloud/terms/)
 
-## Use Frely in ChatGPT
+## Use Frely models in ChatGPT
 
 Source: https://frely.cloud/docs/chatgpt/
 
-# Use Frely in ChatGPT
+# Use Frely models in ChatGPT
 
-Connect once. ChatGPT signs in to Frely and can then list your models and call published models.
+This guide covers Frely Cloud MCP, the connector for listing and calling Frely models in ChatGPT. The FrelyMCP guide covers access to your devices, cloud tools, and agents from ChatGPT.
 
 ## Before you start
 <!-- id: before -->
@@ -811,7 +811,7 @@ This route installs the Frely CLI, so ChatGPT needs to run commands on your comp
 3. Install the model as a ChatGPT Skill. Use the model link from its install instructions:
 
    ```sh
-   frely agent install <model-link> --host chatgpt
+   frely item install <model-link> --host chatgpt
    ```
 
 ## If something does not work
@@ -823,13 +823,13 @@ This route installs the Frely CLI, so ChatGPT needs to run commands on your comp
 | Sign-in fails or access is denied | Sign in with the same Frely account that owns the API key. Remove the connector and add it again to restart sign-in. |
 | A call reports that an API key is required | Create or enable an API key in your Frely workspace, then try again. |
 
-## Use Frely in Claude
+## Use Frely models in Claude
 
 Source: https://frely.cloud/docs/claude/
 
-# Use Frely in Claude
+# Use Frely models in Claude
 
-Connect once. Claude signs in to Frely and can then list your models and call published models.
+This guide covers Frely Cloud MCP, the connector for listing and calling Frely models in Claude and Claude Code. The FrelyMCP guide covers access to your devices, cloud tools, and agents from Claude.
 
 ## Before you start
 <!-- id: before -->
@@ -870,7 +870,7 @@ Connect once. Claude signs in to Frely and can then list your models and call pu
 3. To add one model as a Skill instead, install the Frely CLI, run frely login, and install the model:
 
    ```sh
-   frely agent install <model-link> --host claude-code
+   frely item install <model-link> --host claude-code
    ```
 
 ## If something does not work
@@ -888,7 +888,7 @@ Source: https://frely.cloud/docs/cli/
 
 # Use Frely with Skill and CLI
 
-The Frely CLI is the command line for your Frely account. Its Skill teaches an AI agent that has a shell (Claude Code, Codex, pi and similar) to use that command line: sign in, call your Frely account, install what you bought, and run commands on your own computers. This is the recommended way to use Frely from an AI agent. If your AI app cannot run commands, use the FrelyMCP guide (the alternative) instead.
+The Frely CLI gives terminal-based agents such as Claude Code, Codex, and pi access to your Frely account. The Frely Skill teaches these agents to sign in, use account tools, install items you bought, and run commands on your linked computers. FrelyMCP connects web agents such as ChatGPT and Claude to your Frely account.
 
 ## Before you start
 <!-- id: before -->
@@ -922,10 +922,10 @@ frely login
 ## Install the Skill
 <!-- id: skill -->
 
-Install the `frely` Skill into your AI agent. Replace `<host>` with `claude-code`, `codex`, `pi`, `chatgpt` or `generic`. Restart the agent session afterwards so it finds the Skill.
+Install the `frely` Skill into your AI agent. Replace `<host>` with `claude-code`, `codex` or `pi`. Restart the agent session afterwards so it finds the Skill.
 
 ```sh
-frely skill install --host <host>
+frely agent setup <host>
 ```
 
 ## Ask your agent
@@ -939,7 +939,7 @@ Tell your agent what you want in plain words, for example: "List my Frely comput
 To let your agent work on another computer, run this on that computer. It signs in, approves the computer and starts the background service. For a server without a browser, create a one-time install command in the Frely app under My Devices.
 
 ```sh
-frely mcp start
+frely link on
 ```
 
 ## Commands your agent uses
@@ -947,10 +947,10 @@ frely mcp start
 
 | Command | What it does |
 | --- | --- |
-| `frely devices` | Lists your computers and whether they are online. |
-| `frely run <device> -- <command>` | Runs a command on a computer. |
-| `frely read <device>:<path>` | Reads a file or folder on a computer. |
-| `frely edit <device>:<path> --from <file>` | Writes a file on a computer. |
+| `frely device list` | Lists your computers and whether they are online. |
+| `frely device run <device> -- <command>` | Runs a command on a computer. |
+| `frely device read <device>:<path>` | Reads a file or folder on a computer. |
+| `frely device edit <device>:<path> --from <file>` | Writes a file on a computer. |
 | `frely item install <username/name> --host <host>` | Installs a Skill, Prompt or Agent from Frely. |
 | `frely api list` | Lists the account tools your agent can call. |
 | `frely doctor` | Checks sign-in, installation and connection. |
@@ -958,17 +958,15 @@ frely mcp start
 ## If something does not work
 <!-- id: help -->
 
-If the agent does not use Frely, restart the agent session and check that `frely skill install` finished. If `frely` is not found, open a new terminal and run it again. If a computer shows as offline, run `frely mcp start` on it. If a command asks for approval, open the link it prints and confirm on the Frely site. Other questions: support@frely.cloud.
+If the agent does not use Frely, restart the agent session and check that `frely agent setup` finished. If `frely` is not found, open a new terminal and run it again. If a computer shows as offline, run `frely link on` on it. If a command asks for approval, open the link it prints and confirm on the Frely site. Other questions: support@frely.cloud.
 
-## FrelyMCP (alternative)
+## FrelyMCP for ChatGPT and Claude
 
 Source: https://frely.cloud/docs/frelymcp/
 
-# FrelyMCP (alternative)
+# FrelyMCP for ChatGPT and Claude
 
-The recommended way to use Frely from an AI agent is the Use Frely with Skill and CLI guide. Choose FrelyMCP instead when your AI app cannot run shell commands, for example ChatGPT or Claude in the browser. It connects with a URL and OAuth.
-
-FrelyMCP is the MCP server for your Frely account. Connect it once and your AI app can reach your own computers, the cloud tools you turned on, and your models and AI agents. You sign in with OAuth; no API key is pasted into the app.
+FrelyMCP is the MCP connector that links web agents such as ChatGPT and Claude to your Frely account. It gives them access to your linked computers, the cloud tools you enable, and your Frely models and agents. Sign in with OAuth. The connector needs no API key.
 
 ## What it does
 <!-- id: what -->
@@ -978,12 +976,12 @@ Local: list the computers linked to your account, read files in a workspace, edi
 ## Before you start
 <!-- id: before -->
 
-You need a Frely account (sign in at frely.cloud). To use the device tools, install the Frely CLI on the computer and link it, as described in the Use Frely with Skill and CLI guide. Models, agents and cloud tools work without a device.
+You need a Frely account. Install the Frely CLI on each computer you want your agent to use. Link each computer to your Frely account. Models, agents, and cloud tools work without a linked computer.
 
 ```sh
 curl -fsSL https://frely.cloud/install.sh | sh
 frely login
-frely mcp start
+frely link on
 ```
 
 ## Connect your AI app
@@ -1008,7 +1006,11 @@ In ChatGPT, open Settings and go to the section for apps and connectors. Create 
 ## Codex
 <!-- id: codex -->
 
-Run: codex mcp add frelymcp --url https://mcp.frely.cloud/mcp. Codex starts the OAuth sign-in: sign in to Frely and approve access. Do not add a token or an authorization header.
+Run this command. Sign in to Frely in the OAuth window and approve access.
+
+```sh
+codex mcp add frelymcp --url https://mcp.frely.cloud/mcp
+```
 
 ## Install with a config file
 <!-- id: config -->
@@ -1057,4 +1059,4 @@ Device tool calls (read, edit_file, process, web_fetch and local MCP) are relaye
 ## If something does not work
 <!-- id: help -->
 
-If list_devices shows no device, run frely mcp start on the computer and check that the CLI is signed in to the same Frely account. If a device is offline, turn the computer on and run the same command. Other questions: support@frely.cloud.
+If list_devices shows no device, run frely link on on the computer and check that the CLI is signed in to the same Frely account. If a device is offline, turn the computer on and run the same command. Other questions: support@frely.cloud.

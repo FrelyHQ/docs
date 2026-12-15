@@ -2,7 +2,7 @@
 title: Uso de modelos y claves de API
 description: Claves de API, configuración del cliente, uso y qué hacer cuando una solicitud falla.
 applies_to: any
-updated: 2026-10-21
+updated: 2026-12-15
 order: 3
 ---
 
@@ -24,7 +24,7 @@ API tools: `keys.list`, `keys.create`, `keys.set_limits`
 
 https://api.frely.cloud. Usa siempre https: las solicitudes por http sin cifrar se rechazan, así que un cliente configurado con http://api.frely.cloud fallará. La misma dirección sirve para todos los protocolos, por ejemplo https://api.frely.cloud/v1/chat/completions, /v1/responses, /v1/messages, /v1/embeddings y la lista de modelos en /v1/models. Algunos clientes esperan que la URL base lleve /v1 al final (https://api.frely.cloud/v1) y agregan la ruta del endpoint por su cuenta.
 
-Related: [Usa Frely en Claude](https://frely.cloud/docs/claude/) · [Usa Frely en ChatGPT](https://frely.cloud/docs/chatgpt/)
+Related: [Usa los modelos de Frely en Claude](https://frely.cloud/docs/claude/) · [Usa los modelos de Frely en ChatGPT](https://frely.cloud/docs/chatgpt/)
 
 Console: [Prueba de API (muestra la URL base y un comando curl listo)](https://frely.cloud/user/library/api-test)
 
@@ -55,16 +55,16 @@ API tools: `request_history.list`
 
 Tres valores: la dirección pública del servicio para el protocolo que elegiste (no una dirección interna), tu propia clave de API y un nombre de modelo público que tu cuenta pueda ver. Las instrucciones de tu cuenta muestran los valores exactos.
 
-Related: [Usa Frely en Claude](https://frely.cloud/docs/claude/) · [Usa Frely en ChatGPT](https://frely.cloud/docs/chatgpt/)
+Related: [Usa los modelos de Frely en Claude](https://frely.cloud/docs/claude/) · [Usa los modelos de Frely en ChatGPT](https://frely.cloud/docs/chatgpt/)
 
 API tools: `models.available`, `keys.list`
 
-## ¿Cómo agrego Frely a Claude o ChatGPT?
+## ¿Cómo conecto FrelyMCP con ChatGPT o Claude?
 <!-- id: connector -->
 
-Agrega Frely como connector (conector), usa la dirección de FrelyMCP como URL del servidor MCP, elige OAuth, inicia sesión en Frely y aprueba el acceso. Las guías paso a paso muestran cada pantalla.
+Agrega FrelyMCP como conector en ChatGPT o Claude. Ingresa `https://mcp.frely.cloud/mcp` como URL del servidor, elige OAuth y autoriza el acceso a tu cuenta de Frely. Las guías de Frely Cloud MCP explican cómo configurar el conector para llamar a modelos de Frely.
 
-Related: [Guía de FrelyMCP](https://frely.cloud/docs/frelymcp/) · [Usa Frely en Claude](https://frely.cloud/docs/claude/) · [Usa Frely en ChatGPT](https://frely.cloud/docs/chatgpt/)
+Related: [Guía de FrelyMCP](https://frely.cloud/docs/frelymcp/) · [Usa los modelos de Frely en Claude](https://frely.cloud/docs/claude/) · [Usa los modelos de Frely en ChatGPT](https://frely.cloud/docs/chatgpt/)
 
 ## Un modelo aparece en la lista, pero no puedo llamarlo.
 <!-- id: no-access -->
